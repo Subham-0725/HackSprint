@@ -1,4 +1,28 @@
 import { BarChart3, Users, Calendar, TrendingUp, Activity, DollarSign } from 'lucide-react';
+import { Bar, Line } from 'react-chartjs-2';
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from 'chart.js';
+
+// Register ChartJS components
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
 const DashboardAnalytics = () => {
   // Mock data for dashboard analytics
@@ -65,13 +89,63 @@ const DashboardAnalytics = () => {
             </div>
           </div>
           
-          {/* Placeholder for chart - in a real app, use a charting library */}
-          <div className="h-64 bg-slate-50 rounded-lg flex items-center justify-center">
-            <div className="text-center">
-              <BarChart3 className="h-10 w-10 text-slate-400 mx-auto" />
-              <p className="mt-2 text-sm text-slate-500">User growth visualization</p>
-              <p className="text-xs text-slate-400">(Chart would render here with actual data)</p>
-            </div>
+          {/* User Growth Chart */}
+          <div className="h-64">
+            <Line
+              data={{
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [
+                  {
+                    label: 'New Users',
+                    data: [65, 78, 90, 105, 125, 138, 152, 168, 180, 195, 210, 225],
+                    borderColor: 'rgb(79, 70, 229)',
+                    backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                    tension: 0.3,
+                    fill: true,
+                  },
+                  {
+                    label: 'Returning Users',
+                    data: [45, 52, 60, 70, 85, 95, 110, 125, 140, 155, 170, 185],
+                    borderColor: 'rgb(147, 197, 253)',
+                    backgroundColor: 'rgba(147, 197, 253, 0.1)',
+                    tension: 0.3,
+                    fill: true,
+                  },
+                ],
+              }}
+              options={{
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: {
+                    position: 'top',
+                    align: 'end',
+                    labels: {
+                      boxWidth: 10,
+                      usePointStyle: true,
+                      pointStyle: 'circle',
+                    },
+                  },
+                  tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                  },
+                },
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    grid: {
+                      drawBorder: false,
+                    },
+                  },
+                  x: {
+                    grid: {
+                      display: false,
+                    },
+                  },
+                },
+              }}
+            />
           </div>
         </div>
 
@@ -95,13 +169,67 @@ const DashboardAnalytics = () => {
             </div>
           </div>
           
-          {/* Placeholder for chart */}
-          <div className="h-64 bg-slate-50 rounded-lg flex items-center justify-center">
-            <div className="text-center">
-              <BarChart3 className="h-10 w-10 text-slate-400 mx-auto" />
-              <p className="mt-2 text-sm text-slate-500">Appointment analytics visualization</p>
-              <p className="text-xs text-slate-400">(Chart would render here with actual data)</p>
-            </div>
+          {/* Appointment Analytics Chart */}
+          <div className="h-64">
+            <Bar
+              data={{
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [
+                  {
+                    label: 'Completed',
+                    data: [45, 52, 60, 65, 70, 75, 80, 85, 90, 95, 100, 105],
+                    backgroundColor: 'rgba(16, 185, 129, 0.8)',
+                    borderRadius: 4,
+                  },
+                  {
+                    label: 'Scheduled',
+                    data: [30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 85],
+                    backgroundColor: 'rgba(245, 158, 11, 0.8)',
+                    borderRadius: 4,
+                  },
+                  {
+                    label: 'Cancelled',
+                    data: [10, 12, 15, 18, 20, 22, 25, 28, 30, 32, 35, 38],
+                    backgroundColor: 'rgba(239, 68, 68, 0.8)',
+                    borderRadius: 4,
+                  },
+                ],
+              }}
+              options={{
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                  legend: {
+                    position: 'top',
+                    align: 'end',
+                    labels: {
+                      boxWidth: 10,
+                      usePointStyle: true,
+                      pointStyle: 'circle',
+                    },
+                  },
+                  tooltip: {
+                    mode: 'index',
+                    intersect: false,
+                  },
+                },
+                scales: {
+                  y: {
+                    beginAtZero: true,
+                    stacked: true,
+                    grid: {
+                      drawBorder: false,
+                    },
+                  },
+                  x: {
+                    stacked: true,
+                    grid: {
+                      display: false,
+                    },
+                  },
+                },
+              }}
+            />
           </div>
         </div>
       </div>
