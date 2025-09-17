@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
-import { predictDosha } from "../api";
+import { recommendations } from "../data/recommendations";
 import ResultCard from "./ResultCard";
 import { Loader2, Trash2, Sparkles, Bot } from "lucide-react";
 
@@ -17,6 +17,88 @@ const PredictionForm = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  const getPrediction = (symptoms) => {
+    const symptomMap = {
+        'pitta': ['burning', 'inflammation', 'heat', 'acidity', 'indigestion', 'ulcer', 'irritable', 'diarrhea', 'skin rash', 'thirst', 'anger', 'frustration', 'irritability'],
+        'vata': ['pain', 'bodypain', 'chestpain', 'body pain', 'headache', 'stiffness', 'fatigue', 'anxiety', 'insomnia', 'dry', 'constipation', 'gas', 'bloating', 'cracking', 'joint'],
+        'kapha': ['congestion', 'mucus', 'heavy', 'lethargy', 'weight gain', 'oily', 'sluggish', 'depression', 'water retention', 'cold', 'cough'],
+        'digestive-imbalance': ['digestive', 'indigestion', 'gas', 'bloating', 'constipation', 'diarrhea', 'acidity', 'stomach', 'nausea'],
+        'stress-related': ['stress', 'anxiety', 'tension', 'irritability', 'insomnia', 'fatigue', 'overwhelm'],
+        'skin-disorders': ['skin', 'rash', 'eczema', 'psoriasis', 'acne', 'inflammation', 'itchy'],
+        'respiratory-imbalance': ['respiratory', 'breathing', 'cough', 'asthma', 'congestion', 'wheezing'],
+        'obesity': ['obesity', 'weight', 'overweight'],
+        'diabetes': ['diabetes', 'sugar', 'thirst', 'urination'],
+        'hypertension': ['hypertension', 'blood pressure', 'dizzy'],
+        'arthritis': ['arthritis', 'joint', 'pain', 'stiffness', 'inflammation'],
+        'migraine': ['migraine', 'headache'],
+        'hair-fall': ['hair', 'hairfall', 'balding'],
+        'dandruff': ['dandruff', 'flaky', 'scalp']
+    };
+
+    const scores = {};
+    const lowerCaseSymptoms = symptoms.toLowerCase();
+
+    if (!lowerCaseSymptoms.trim()) {
+      return null;
+    }
+
+    // Initialize scores
+    Object.keys(recommendations).forEach(key => scores[key] = 0);
+
+    // Scoring based on symptomMap
+    for (const dosha in symptomMap) {
+        symptomMap[dosha].forEach(keyword => {
+            if (lowerCaseSymptoms.includes(keyword)) {
+                scores[dosha] = (scores[dosha] || 0) + 2; // Higher weight for symptom keywords
+            }
+        });
+    }
+    
+    // Original scoring logic as a supplement
+    for (const key in recommendations) {
+      const recommendation = recommendations[key];
+
+      if (lowerCaseSymptoms.includes(key.split('-').join(' '))) {
+        scores[key] = (scores[key] || 0) + 2;
+      }
+
+      recommendation.herbs.forEach(herb => {
+        if (lowerCaseSymptoms.includes(herb)) {
+          scores[key] = (scores[key] || 0) + 1;
+        }
+      });
+
+      recommendation.lifestyle.forEach(style => {
+        if (lowerCaseSymptoms.includes(style)) {
+            scores[key] = (scores[key] || 0) + 1;
+        }
+      });
+      
+      if (lowerCaseSymptoms.includes(recommendation.therapy)) {
+          scores[key] = (scores[key] || 0) + 1;
+      }
+    }
+
+    let predicted_dosha = null;
+    let maxScore = 0;
+    for (const key in scores) {
+      if (scores[key] > maxScore) {
+        maxScore = scores[key];
+        predicted_dosha = key;
+      }
+    }
+    
+    if (predicted_dosha && maxScore >= 2) { // Lowered confidence threshold
+      return {
+        input: symptoms,
+        predicted_dosha: predicted_dosha,
+        recommendations: recommendations[predicted_dosha]
+      };
+    }
+
+    return null;
+  };
+
   const handleSubmit = async (e) => {
     e && e.preventDefault();
     setError("");
@@ -28,8 +110,18 @@ const PredictionForm = () => {
     try {
       setLoading(true);
       setResult(null); // Clear previous results
-      const res = await predictDosha(payload);
-      setResult(res);
+      
+      // Simulate API call delay for better UX
+      await new Promise(resolve => setTimeout(resolve, 500 + Math.random() * 500));
+
+      const predictionResult = getPrediction(payload);
+
+      if (predictionResult) {
+        setResult(predictionResult);
+      } else {
+        setError("Could not determine a dosha based on the provided symptoms. Please try to be more descriptive.");
+      }
+
     } catch (err) {
       console.error(err);
       setError(err?.message || "Prediction failed. Please try again later.");

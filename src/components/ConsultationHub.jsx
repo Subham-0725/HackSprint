@@ -1,8 +1,30 @@
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
-import { Video, Calendar, Clock, Users, Phone, MessageCircle } from "lucide-react";
+import {
+  Video,
+  Calendar,
+  Clock,
+  Users,
+  Phone,
+  MessageCircle,
+} from "lucide-react";
+import VideoCall from "./VideoCall";
 
 const ConsultationHub = () => {
+  const [isInCall, setIsInCall] = useState(false);
+
+  const startVideoCall = () => {
+    setIsInCall(true);
+  };
+
+  const endCall = () => {
+    setIsInCall(false);
+  };
+
+  if (isInCall) {
+    return <VideoCall onEndCall={endCall} />;
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -20,9 +42,13 @@ const ConsultationHub = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-semibold text-purple-700 mb-1">Active Sessions</p>
+              <p className="text-sm font-semibold text-purple-700 mb-1">
+                Active Sessions
+              </p>
               <p className="text-3xl font-bold text-purple-900">3</p>
-              <p className="text-sm text-purple-600 font-medium">Ongoing consultations</p>
+              <p className="text-sm text-purple-600 font-medium">
+                Ongoing consultations
+              </p>
             </div>
             <div className="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center">
               <Video className="w-6 h-6 text-white" />
@@ -38,9 +64,13 @@ const ConsultationHub = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-semibold text-blue-700 mb-1">Scheduled Today</p>
+              <p className="text-sm font-semibold text-blue-700 mb-1">
+                Scheduled Today
+              </p>
               <p className="text-3xl font-bold text-blue-900">8</p>
-              <p className="text-sm text-blue-600 font-medium">Video consultations</p>
+              <p className="text-sm text-blue-600 font-medium">
+                Video consultations
+              </p>
             </div>
             <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center">
               <Calendar className="w-6 h-6 text-white" />
@@ -56,9 +86,13 @@ const ConsultationHub = () => {
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-sm font-semibold text-green-700 mb-1">Completed Today</p>
+              <p className="text-sm font-semibold text-green-700 mb-1">
+                Completed Today
+              </p>
               <p className="text-3xl font-bold text-green-900">12</p>
-              <p className="text-sm text-green-600 font-medium">Successful sessions</p>
+              <p className="text-sm text-green-600 font-medium">
+                Successful sessions
+              </p>
             </div>
             <div className="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center">
               <Users className="w-6 h-6 text-white" />
@@ -75,27 +109,29 @@ const ConsultationHub = () => {
         className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl border border-emerald-100/50"
       >
         <div className="px-8 py-6 border-b border-emerald-100/50">
-          <h3 className="text-2xl font-bold text-slate-800">🚀 Quick Start Consultation</h3>
-          <p className="text-slate-600 mt-1">Start an instant video consultation with your patients</p>
+          <h3 className="text-2xl font-bold text-slate-800">
+            🚀 Quick Start Consultation
+          </h3>
+          <p className="text-slate-600 mt-1">
+            Start an instant video consultation with your patients
+          </p>
         </div>
         <div className="p-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <button className="group flex items-center space-x-4 p-6 border-2 border-purple-200/50 rounded-2xl hover:border-purple-400 hover:bg-purple-50/50 transition-all duration-300 hover:scale-105 hover:shadow-lg">
+          <div className="flex justify-center">
+            <button
+              onClick={startVideoCall}
+              className="group flex items-center space-x-4 p-6 border-2 border-purple-200/50 rounded-2xl hover:border-purple-400 hover:bg-purple-50/50 transition-all duration-300 hover:scale-105 hover:shadow-lg"
+            >
               <div className="w-16 h-16 bg-purple-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Video className="w-8 h-8 text-white" />
               </div>
               <div className="text-left">
-                <p className="font-bold text-lg text-slate-800 group-hover:text-purple-700">Start Video Call</p>
-                <p className="text-sm text-slate-500">Begin instant consultation</p>
-              </div>
-            </button>
-            <button className="group flex items-center space-x-4 p-6 border-2 border-blue-200/50 rounded-2xl hover:border-blue-400 hover:bg-blue-50/50 transition-all duration-300 hover:scale-105 hover:shadow-lg">
-              <div className="w-16 h-16 bg-blue-500 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                <Phone className="w-8 h-8 text-white" />
-              </div>
-              <div className="text-left">
-                <p className="font-bold text-lg text-slate-800 group-hover:text-blue-700">Voice Call</p>
-                <p className="text-sm text-slate-500">Audio consultation only</p>
+                <p className="font-bold text-lg text-slate-800 group-hover:text-purple-700">
+                  Start Video Call
+                </p>
+                <p className="text-sm text-slate-500">
+                  Begin instant consultation
+                </p>
               </div>
             </button>
           </div>
@@ -110,16 +146,40 @@ const ConsultationHub = () => {
         className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl border border-emerald-100/50"
       >
         <div className="px-8 py-6 border-b border-emerald-100/50">
-          <h3 className="text-2xl font-bold text-slate-800">📅 Today's Scheduled Consultations</h3>
-          <p className="text-slate-600 mt-1">Manage your upcoming video consultations</p>
+          <h3 className="text-2xl font-bold text-slate-800">
+            📅 Today's Scheduled Consultations
+          </h3>
+          <p className="text-slate-600 mt-1">
+            Manage your upcoming video consultations
+          </p>
         </div>
         <div className="p-8">
           <div className="space-y-4">
             {[
-              { time: "10:00 AM", patient: "Rajesh Kumar", type: "Follow-up", status: "upcoming" },
-              { time: "11:30 AM", patient: "Priya Sharma", type: "Initial Consultation", status: "in-progress" },
-              { time: "2:00 PM", patient: "Amit Patel", type: "Treatment Review", status: "upcoming" },
-              { time: "3:30 PM", patient: "Sunita Devi", type: "Panchakarma Consultation", status: "upcoming" }
+              {
+                time: "10:00 AM",
+                patient: "Rajesh Kumar",
+                type: "Follow-up",
+                status: "upcoming",
+              },
+              {
+                time: "11:30 AM",
+                patient: "Priya Sharma",
+                type: "Initial Consultation",
+                status: "in-progress",
+              },
+              {
+                time: "2:00 PM",
+                patient: "Amit Patel",
+                type: "Treatment Review",
+                status: "upcoming",
+              },
+              {
+                time: "3:30 PM",
+                patient: "Sunita Devi",
+                type: "Panchakarma Consultation",
+                status: "upcoming",
+              },
             ].map((consultation, index) => (
               <motion.div
                 key={index}
@@ -133,19 +193,29 @@ const ConsultationHub = () => {
                     <Clock className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <p className="font-semibold text-slate-800">{consultation.patient}</p>
-                    <p className="text-sm text-slate-600">{consultation.type}</p>
+                    <p className="font-semibold text-slate-800">
+                      {consultation.patient}
+                    </p>
+                    <p className="text-sm text-slate-600">
+                      {consultation.type}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-center space-x-4">
                   <div className="text-right">
-                    <p className="font-semibold text-slate-800">{consultation.time}</p>
-                    <span className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
-                      consultation.status === 'in-progress' 
-                        ? 'bg-green-100 text-green-800' 
-                        : 'bg-blue-100 text-blue-800'
-                    }`}>
-                      {consultation.status === 'in-progress' ? 'In Progress' : 'Upcoming'}
+                    <p className="font-semibold text-slate-800">
+                      {consultation.time}
+                    </p>
+                    <span
+                      className={`inline-flex px-2 py-1 text-xs font-semibold rounded-full ${
+                        consultation.status === "in-progress"
+                          ? "bg-green-100 text-green-800"
+                          : "bg-blue-100 text-blue-800"
+                      }`}
+                    >
+                      {consultation.status === "in-progress"
+                        ? "In Progress"
+                        : "Upcoming"}
                     </span>
                   </div>
                   <button className="flex items-center space-x-2 px-4 py-2 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-all duration-200 shadow-sm hover:shadow-md">
@@ -167,8 +237,12 @@ const ConsultationHub = () => {
         className="bg-white/90 backdrop-blur-sm rounded-2xl shadow-xl border border-emerald-100/50"
       >
         <div className="px-8 py-6 border-b border-emerald-100/50">
-          <h3 className="text-2xl font-bold text-slate-800">🛠️ Consultation Tools</h3>
-          <p className="text-slate-600 mt-1">Additional tools to enhance your consultation experience</p>
+          <h3 className="text-2xl font-bold text-slate-800">
+            🛠 Consultation Tools
+          </h3>
+          <p className="text-slate-600 mt-1">
+            Additional tools to enhance your consultation experience
+          </p>
         </div>
         <div className="p-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
